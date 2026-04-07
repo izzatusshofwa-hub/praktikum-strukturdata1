@@ -1,0 +1,103 @@
+import time
+import os
+
+# ====== WARNA ANSI ======
+BLUE = "\033[44m  \033[0m"     # tembok
+WHITE = "\033[47m  \033[0m"    # jalan
+GREEN = "\033[42mS \033[0m"    # start
+ORANGE = "\033[43mE \033[0m"   # exit
+RED = "\033[41m* \033[0m"      # jalur
+RESET = "\033[0m"
+
+# ====== LABIRIN ======
+maze = [list(row) for row in [
+"####################",
+"#.     #           #",
+"# ### ### ##### ### #",
+"# #   #   #   #   # #",
+"# # ##### # ### # # #",
+"# #     # #   # #   #",
+"# ##### # ### # ### #",
+"#     # #   #   #   #",
+"##### # ##### ### ###",
+"#   # #     #   #   #",
+"# # # ##### ### ### #",
+"# # #     #     #   #",
+"# # ##### ##### ### #",
+"# #             #  E#",
+"####################"
+]]
+
+# ubah ke list
+maze = [list(row) for row in maze]
+
+# arah gerak
+directions = [(0,1), (1,0), (0,-1), (-1,0)]
+
+# cari start
+def find_start():
+    for i in range(len(maze)):
+        for j in range(len(maze[0])):
+            if maze[i][j] == '.':
+                return (i, j)
+
+# tampilkan dengan warna
+def print_maze():
+    os.system('cls' if os.name == 'nt' else 'clear')
+    for row in maze:
+        for cell in row:
+            if cell == '#':
+                print(BLUE, end='')
+            elif cell == ' ':
+                print(WHITE, end='')
+            elif cell == '.':
+                print(GREEN, end='')
+            elif cell == 'E':
+                print(ORANGE, end='')
+            elif cell == '*':
+                print(RED, end='')
+        print()
+
+# algoritma stack
+def solve_maze():
+    stack = []
+    visited = set()
+
+    start = find_start()
+    stack.append(start)
+
+    while stack:
+        x, y = stack.pop()
+
+        if (x, y) in visited:
+            continue
+
+        visited.add((x, y))
+
+        # kalau ketemu exit
+        if maze[x][y] == 'E':
+            print_maze()
+            print("\nJalan keluar ditemukan!")
+            return True
+
+        # tandai jalan
+        if maze[x][y] != '.':
+            maze[x][y] = '*'
+
+        print_maze()
+        time.sleep(0.05)
+
+        # cek 4 arah
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+
+            if 0 <= nx < len(maze) and 0 <= ny < len(maze[0]):
+                if maze[nx][ny] in [' ', 'E']:
+                    stack.append((nx, ny))
+
+    print("Tidak ada jalan keluar")
+    return False
+
+
+# ====== RUN ======
+solve_maze()
