@@ -1,32 +1,5 @@
-# 🧩 Maze Solver Animation (Python)
+Program ini dirancang khusus untuk mensimulasikan pencarian jalan keluar dari sebuah labirin, yang dimulai dari titik awal (simbol .) menuju titik tujuan akhir (simbol E). Labirin tersebut disimpan dalam struktur data daftar bertingkat (list) yang terdiri dari baris-baris karakter tertentu. Di dalam sistem ini, tanda pagar (#) didefinisikan sebagai tembok yang tidak bisa dilewati, spasi kosong berfungsi sebagai jalan setapak, titik (.) merupakan lokasi awal pemain, dan huruf E adalah pintu keluar yang harus dicapai. Untuk memperjelas alur pencarian, program ini telah dilengkapi dengan kode warna ANSI agar tampilan di terminal lebih interaktif, seperti warna biru untuk tembok, putih untuk jalan, hijau untuk posisi awal, dan merah untuk menandai jalur yang sedang atau telah dilewati.
 
-Proyek ini adalah simulasi pencarian jalan keluar di dalam labirin (maze) menggunakan algoritma **DFS (Depth-First Search)** dengan struktur data **Stack**. Program ini menampilkan proses pencarian secara visual di terminal menggunakan warna-warna ANSI.
+Dalam struktur kodenya, terdapat fungsi find_start() yang bertugas secara otomatis memindai koordinat baris dan kolom untuk menemukan posisi awal titik mulai. Selain itu, fungsi print_maze() berperan penting dalam merender ulang tampilan labirin ke layar terminal setiap kali terjadi pergerakan, sehingga pengguna dapat melihat proses pencarian secara visual. Inti dari logika program ini terletak pada fungsi solve_maze(), di mana sistem menerapkan konsep struktur data Stack (tumpukan) untuk menyimpan setiap langkah yang akan dicoba. Strategi ini memungkinkan program untuk mengeksplorasi jalan mulai dari titik awal, kemudian secara sistematis mencoba bergerak ke empat arah utama, yaitu kanan, bawah, kiri, dan atas.
 
-## 🚀 Fitur Utama
-* **Visualisasi Real-time:** Anda bisa melihat langkah demi langkah saat program mencoba menemukan jalan keluar.
-* **Warna ANSI:** Menggunakan blok warna di terminal agar labirin mudah dibaca:
-  * 🟦 **Biru:** Tembok/Dinding (`#`)
-  * ⬜ **Putih:** Jalan kosong (` `)
-  * 🟩 **Hijau:** Titik Mulai (`S`)
-  * 🟧 **Oranye:** Titik Keluar (`E`)
-  * 🟥 **Merah:** Jalur yang sudah dilewati (`*`)
-
-## 🛠️ Cara Kerja Algoritma
-Program ini menggunakan pendekatan **Stack (LIFO - Last In First Out)** untuk mengeksplorasi labirin:
-1. **Mencari Titik Start:** Program memindai peta untuk menemukan karakter `.`.
-2. **Eksplorasi:** Dari posisi saat ini, program mengecek 4 arah (atas, bawah, kiri, kanan).
-3. **Tracking:** Setiap langkah yang diambil disimpan ke dalam *Stack*. Jika menemui jalan buntu, program akan kembali (*backtrack*) dan mencoba jalur lain.
-4. **Delay:** Menggunakan `time.sleep(0.05)` agar mata manusia bisa mengikuti gerakan pencariannya.
-
-
-
-## 📋 Prasyarat
-* **Python 3.x** terinstal di komputer Anda.
-* Terminal/Command Prompt yang mendukung warna ANSI (Windows 10+, macOS, atau Linux).
-
-## 🏃 Cara Menjalankan
-1. Clone repositori ini atau download filenya.
-2. Buka terminal di folder tersebut.
-3. Jalankan perintah:
-   ```bash
-   python animasimazesholver.py
+Selama proses pencarian berlangsung, setiap koordinat yang sudah dikunjungi akan dicatat dalam memori agar program tidak terjebak dalam perulangan di tempat yang sama. Jalur yang sedang dilewati akan ditandai dengan simbol bintang (*) sehingga muncul efek animasi yang menunjukkan pergerakan algoritma di dalam labirin. Apabila program berhasil menemukan koordinat pintu keluar (E), maka proses akan berhenti dan memunculkan notifikasi bahwa jalan keluar telah ditemukan. Namun, jika semua kemungkinan jalan telah dicoba dan tetap tidak menemukan titik E, program akan memberikan kesimpulan bahwa tidak ada jalan keluar yang tersedia. Secara keseluruhan, program ini mendemonstrasikan bagaimana sebuah algoritma mencoba berbagai kemungkinan jalan satu per satu hingga menemukan solusi yang tepat.
